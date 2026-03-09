@@ -14,7 +14,7 @@
 [![Email](https://img.shields.io/badge/kalkumbe7745@gmail.com-000000?style=for-the-badge&logoColor=white&logo=gmail)](mailto:kalkumbe7745@gmail.com)
 [![HackerOne](https://img.shields.io/badge/HackerOne-494649?style=for-the-badge&logo=hackerone&logoColor=white)](https://hackerone.com/rutxploit)
 [![Medium](https://img.shields.io/badge/Writing-000000?style=for-the-badge&logo=medium&logoColor=white)](https://medium.com/@rutxploit)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/rutvik-kalkumbe)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/rutxploit)
 
 <br>
 </div>
