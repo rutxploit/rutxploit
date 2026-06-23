@@ -1,0 +1,94 @@
+# Cloud storage — mind the tenancy. Open buckets are a classic EXPOSED finding.
+- id: aws_s3
+  name: AWS S3
+  category: cloud_storage
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.s3.amazonaws.com"
+    - "https://{tenant}.s3.us-east-1.amazonaws.com"
+    - "https://{tenant}.s3.eu-west-1.amazonaws.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 403]
+    fingerprints:
+      positive:
+        - "ListBucketResult"
+        - "AccessDenied"
+        - "<Bucket>"
+        - "x-amz-request-id"
+      negative:
+        - "NoSuchBucket"
+        - "The specified bucket does not exist"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [403]
+  notes: "200 + ListBucketResult = open bucket (EXPOSED). 403 = bucket exists, listing denied."
+
+- id: gcs
+  name: Google Cloud Storage
+  category: cloud_storage
+  tenancy: both
+  patterns:
+    - "https://storage.googleapis.com/{tenant}"
+    - "https://{tenant}.storage.googleapis.com"
+  detection:
+    method: http
+    valid_status: [200, 301, 302, 403]
+    fingerprints:
+      positive:
+        - "ListBucketResult"
+        - "<Name>"
+        - "AccessDenied"
+        - "x-guploader-uploadid"
+      negative:
+        - "NoSuchBucket"
+        - "The specified bucket does not exist"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [403]
+  notes: "Mixed tenancy: path form and virtual-host form. Path form skips DNS."
+
+- id: azure_blob
+  name: Azure Blob Storage
+  category: cloud_storage
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.blob.core.windows.net"
+    - "https://{tenant}.blob.core.windows.net/?comp=list"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 400, 403, 409]
+    fingerprints:
+      positive:
+        - "EnumerationResults"
+        - "BlobNotFound"
+        - "ContainerNotFound"
+        - "x-ms-request-id"
+        - "ResourceNotFound"
+      negative:
+        - "The requested URI does not represent any resource on the server"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [403]
+  notes: "Account exists if Azure storage errors come back; 200 + EnumerationResults = listable."
+
+- id: do_spaces
+  name: DigitalOcean Spaces
+  category: cloud_storage
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.nyc3.digitaloceanspaces.com"
+    - "https://{tenant}.ams3.digitaloceanspaces.com"
+    - "https://{tenant}.sgp1.digitaloceanspaces.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 403]
+    fingerprints:
+      positive:
+        - "ListBucketResult"
+        - "AccessDenied"
+      negative:
+        - "NoSuchBucket"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [403]

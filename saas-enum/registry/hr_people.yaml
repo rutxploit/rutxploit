@@ -1,0 +1,38 @@
+# HR / people platforms.
+- id: bamboohr
+  name: BambooHR
+  category: hr_people
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.bamboohr.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "BambooHR"
+        - "bamboohr"
+      negative:
+        - "company isn't using BambooHR"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: workday
+  name: Workday
+  category: hr_people
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.myworkday.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Workday"
+        - "workday"
+      negative:
+        - "page cannot be found"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]

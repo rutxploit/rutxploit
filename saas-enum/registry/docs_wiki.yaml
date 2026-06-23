@@ -1,0 +1,57 @@
+# Docs / wiki / knowledge-base platforms.
+- id: notion
+  name: Notion (public site)
+  category: docs_wiki
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.notion.site"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Notion"
+        - "notion.site"
+      negative:
+        - "This page has been"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: document360
+  name: Document360
+  category: docs_wiki
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.document360.io"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Document360"
+        - "document360"
+      negative:
+        - "project not found"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: discourse
+  name: Discourse
+  category: docs_wiki
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.discourse.group"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Discourse"
+        - "discourse"
+      negative:
+        - "site you were looking for"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]

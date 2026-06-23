@@ -1,0 +1,61 @@
+# Identity / SSO platforms. A live tenant here strongly confirms platform use.
+- id: okta
+  name: Okta
+  category: identity
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.okta.com"
+    - "https://{tenant}.oktapreview.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Okta"
+        - "okta"
+      negative:
+        - "page you are looking for can"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+  notes: "Login portal at 200 is expected/correct, not a vuln by itself."
+
+- id: onelogin
+  name: OneLogin
+  category: identity
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.onelogin.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "OneLogin"
+        - "onelogin"
+      negative:
+        - "doesn't exist"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: auth0
+  name: Auth0
+  category: identity
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.auth0.com"
+    - "https://{tenant}.us.auth0.com"
+    - "https://{tenant}.eu.auth0.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Auth0"
+        - "auth0"
+      negative:
+        - "This tenant does not exist"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]

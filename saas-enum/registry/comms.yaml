@@ -1,0 +1,77 @@
+# Comms / collaboration platforms.
+- id: slack
+  name: Slack
+  category: comms
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.slack.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Slack"
+        - "slack"
+      negative:
+        - "no longer in use"
+        - "There's been a glitch"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: mattermost_cloud
+  name: Mattermost Cloud
+  category: comms
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.cloud.mattermost.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Mattermost"
+        - "mattermost"
+      negative:
+        - "not found"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: zoom
+  name: Zoom
+  category: comms
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.zoom.us"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Zoom"
+        - "zoom.us"
+      negative:
+        - "does not exist"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: webex
+  name: Webex
+  category: comms
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.webex.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Webex"
+        - "webex"
+      negative:
+        - "site is not available"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]

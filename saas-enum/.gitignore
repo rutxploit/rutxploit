@@ -1,0 +1,24 @@
+# Scan outputs
+output/
+*.jsonl
+results.json
+report.html
+screenshots/
+scan.log
+
+# Imported/generated registry
+registry/_imported.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+
+# Local scope overrides (keep the example scope.yaml tracked)
+scope.local.yaml

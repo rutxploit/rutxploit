@@ -1,0 +1,57 @@
+# E-commerce platforms.
+- id: shopify
+  name: Shopify
+  category: ecommerce
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.myshopify.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Shopify"
+        - "shopify"
+      negative:
+        - "Sorry, this shop is currently unavailable"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: bigcartel
+  name: Big Cartel
+  category: ecommerce
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.bigcartel.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Big Cartel"
+        - "bigcartel"
+      negative:
+        - "store is no longer available"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: webflow
+  name: Webflow
+  category: ecommerce
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.webflow.io"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Webflow"
+        - "webflow"
+      negative:
+        - "The page you are looking for doesn't exist"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]

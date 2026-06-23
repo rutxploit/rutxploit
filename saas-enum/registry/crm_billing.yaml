@@ -1,0 +1,96 @@
+# CRM / sales / billing platforms.
+- id: salesforce
+  name: Salesforce
+  category: crm_billing
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.my.salesforce.com"
+    - "https://{tenant}.lightning.force.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Salesforce"
+        - "salesforce"
+      negative:
+        - "page you requested does not exist"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: servicenow
+  name: ServiceNow
+  category: crm_billing
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.service-now.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "ServiceNow"
+        - "service-now"
+      negative:
+        - "instance not found"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: recurly
+  name: Recurly
+  category: crm_billing
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.recurly.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Recurly"
+        - "recurly"
+      negative:
+        - "site not found"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: chargebee
+  name: Chargebee
+  category: crm_billing
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.chargebee.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Chargebee"
+        - "chargebee"
+      negative:
+        - "site cannot be found"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: zuora
+  name: Zuora
+  category: crm_billing
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.zuora.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Zuora"
+        - "zuora"
+      negative:
+        - "not found"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]

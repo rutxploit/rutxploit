@@ -1,0 +1,38 @@
+# Device / IT management platforms.
+- id: jamf
+  name: Jamf
+  category: device_it
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.jamfcloud.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Jamf"
+        - "jamf"
+      negative:
+        - "instance not found"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: acquia
+  name: Acquia
+  category: device_it
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.acquia.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Acquia"
+        - "acquia"
+      negative:
+        - "site not found"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]

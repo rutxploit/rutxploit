@@ -1,0 +1,97 @@
+# Helpdesk / support platforms.
+- id: zendesk
+  name: Zendesk
+  category: helpdesk
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.zendesk.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Zendesk"
+        - "zendesk"
+      negative:
+        - "Help Center Closed"
+        - "this help center no longer exists"
+        - "no help center"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: freshdesk
+  name: Freshdesk
+  category: helpdesk
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.freshdesk.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Freshdesk"
+        - "freshdesk"
+      negative:
+        - "There is no helpdesk"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: freshservice
+  name: Freshservice
+  category: helpdesk
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.freshservice.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Freshservice"
+        - "freshservice"
+      negative:
+        - "no helpdesk"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: helpscout_docs
+  name: Help Scout Docs
+  category: helpdesk
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.helpscoutdocs.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Help Scout"
+        - "helpscout"
+      negative:
+        - "No settings were found"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: front
+  name: Front
+  category: helpdesk
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.frontapp.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Front"
+        - "frontapp"
+      negative:
+        - "not found"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]

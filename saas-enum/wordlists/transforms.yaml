@@ -1,0 +1,53 @@
+# Permutation transform rules — tune these without touching code.
+#
+# Each seed is combined with every suffix and prefix using every separator. Keep
+# this tight: a bloated list multiplies into millions of dead candidates and
+# slows every scan. Quality of seeds matters far more than quantity of suffixes.
+
+separators:
+  - ""      # acmecorp
+  - "-"     # acme-corp
+  - "_"     # acme_corp
+
+suffixes:
+  # corporate
+  - corp
+  - inc
+  - llc
+  - group
+  - holdings
+  - hq
+  - io
+  - app
+  - team
+  # environments
+  - dev
+  - staging
+  - stage
+  - prod
+  - production
+  - test
+  - qa
+  - uat
+  - sandbox
+  - demo
+  - internal
+  - preprod
+  # regions
+  - us
+  - eu
+  - uk
+  - apac
+  - emea
+  - us1
+  - eu1
+  - us2
+  - eu2
+
+prefixes:
+  - dev
+  - staging
+  - stage
+  - internal
+  - test
+  - app

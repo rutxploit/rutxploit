@@ -1,0 +1,33 @@
+# Plain-text suffix list (one per line) for ad-hoc use / other tooling.
+# The live permutation engine reads transforms.yaml; this mirrors its suffixes
+# for quick grepping and manual wordlist work.
+corp
+inc
+llc
+group
+holdings
+hq
+io
+app
+team
+dev
+staging
+stage
+prod
+production
+test
+qa
+uat
+sandbox
+demo
+internal
+preprod
+us
+eu
+uk
+apac
+emea
+us1
+eu1
+us2
+eu2

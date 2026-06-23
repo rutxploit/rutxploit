@@ -1,0 +1,136 @@
+# Hosting / PaaS — great for forgotten deploys and dangling tenants.
+- id: heroku
+  name: Heroku
+  category: hosting_paas
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.herokuapp.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "heroku"
+        - "Heroku"
+      negative:
+        - "No such app"
+        - "There's nothing here, yet"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: netlify
+  name: Netlify
+  category: hosting_paas
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.netlify.app"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Netlify"
+        - "netlify"
+      negative:
+        - "Not Found - Request ID"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: vercel
+  name: Vercel
+  category: hosting_paas
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.vercel.app"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Vercel"
+        - "vercel"
+      negative:
+        - "DEPLOYMENT_NOT_FOUND"
+        - "The deployment could not be found"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: cloudflare_pages
+  name: Cloudflare Pages
+  category: hosting_paas
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.pages.dev"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "cloudflare"
+        - "pages.dev"
+      negative:
+        - "nothing is here yet"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: surge
+  name: Surge
+  category: hosting_paas
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.surge.sh"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "surge.sh"
+        - "Surge"
+      negative:
+        - "project not found"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: wpengine
+  name: WP Engine
+  category: hosting_paas
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.wpengine.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "WP Engine"
+        - "wpengine"
+      negative:
+        - "not found"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: pantheon
+  name: Pantheon
+  category: hosting_paas
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.pantheonsite.io"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Pantheon"
+        - "pantheon"
+      negative:
+        - "site could not be found"
+        - "404 Unknown Site"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]

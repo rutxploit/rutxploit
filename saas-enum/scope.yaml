@@ -1,0 +1,14 @@
+# Authorized scope — the tool REFUSES to run against anything not listed here.
+#
+# Recon against assets you have no authorization to test is how researchers get
+# banned (or charged). List only organizations whose external SaaS footprint you
+# are explicitly authorized to enumerate (e.g. an in-scope bug-bounty program or
+# a signed engagement). A target is in scope when its registrable domain matches
+# an entry below.
+#
+# This file ships with example.com only as a placeholder — replace it.
+
+authorized:
+  - example.com
+  # - acme.com
+  # - domain: acme.co.uk

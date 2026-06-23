@@ -1,0 +1,159 @@
+# Dev / code / issues / jobs platforms.
+- id: atlassian
+  name: Atlassian (Jira/Confluence)
+  category: dev_tools
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.atlassian.net"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Atlassian"
+        - "Jira"
+        - "Confluence"
+      negative:
+        - "Site temporarily unavailable"
+        - "is not a valid site"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+  notes: "Public Confluence spaces serving 200 are the classic EXPOSED finding."
+
+- id: gitbook
+  name: GitBook
+  category: dev_tools
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.gitbook.io"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "GitBook"
+        - "gitbook"
+      negative:
+        - "If you need this URL"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: readme
+  name: ReadMe
+  category: dev_tools
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.readme.io"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "ReadMe"
+        - "readme.io"
+      negative:
+        - "Project not found"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: readthedocs
+  name: Read the Docs
+  category: dev_tools
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.readthedocs.io"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Read the Docs"
+        - "readthedocs"
+      negative:
+        - "404 Not Found"
+        - "Maze Found"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: sentry
+  name: Sentry
+  category: dev_tools
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.sentry.io"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Sentry"
+        - "sentry"
+      negative:
+        - "Organization not found"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: pagerduty
+  name: PagerDuty
+  category: dev_tools
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.pagerduty.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "PagerDuty"
+        - "pagerduty"
+      negative:
+        - "subdomain is available"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: lever
+  name: Lever (jobs)
+  category: dev_tools
+  tenancy: path
+  patterns:
+    - "https://jobs.lever.co/{tenant}"
+  detection:
+    method: http
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Lever"
+        - "lever.co"
+      negative:
+        - "Resource not found"
+        - "Sorry, this position has been"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+  notes: "Path-based — host fixed, tenant in path. Skips DNS stage."
+
+- id: greenhouse
+  name: Greenhouse (boards)
+  category: dev_tools
+  tenancy: path
+  patterns:
+    - "https://boards.greenhouse.io/{tenant}"
+  detection:
+    method: http
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Greenhouse"
+        - "greenhouse"
+      negative:
+        - "The page you were looking for"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+  notes: "Path-based job board."

@@ -1,0 +1,77 @@
+# Project management / forms / e-sign / scheduling platforms.
+- id: monday
+  name: monday.com
+  category: project_forms
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.monday.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "monday.com"
+        - "monday"
+      negative:
+        - "account not found"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: typeform
+  name: Typeform
+  category: project_forms
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.typeform.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Typeform"
+        - "typeform"
+      negative:
+        - "Hmm, this page doesn't exist"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: wufoo
+  name: Wufoo
+  category: project_forms
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.wufoo.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Wufoo"
+        - "wufoo"
+      negative:
+        - "account is no longer active"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: calendly
+  name: Calendly
+  category: project_forms
+  tenancy: path
+  patterns:
+    - "https://calendly.com/{tenant}"
+  detection:
+    method: http
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Calendly"
+        - "calendly"
+      negative:
+        - "page you requested was not found"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+  notes: "Path-based scheduling — host fixed, tenant in path."

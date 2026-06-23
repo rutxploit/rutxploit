@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "saas-enum"
+version = "0.1.0"
+description = "Read-only reconnaissance: map an organization's external SaaS tenant footprint."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "rutxploit" }]
+keywords = ["recon", "saas", "enumeration", "bug-bounty", "security", "osint"]
+
+dependencies = [
+    "httpx[http2]>=0.27",
+    "tldextract>=5.1",
+    "pyyaml>=6.0",
+    "typer>=0.12",
+    "rich>=13.7",
+]
+
+[project.optional-dependencies]
+# Faster async DNS than the stdlib thread-pool fallback.
+dns = ["aiodns>=3.1"]
+# Triage screenshots.
+screenshots = ["playwright>=1.44"]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23"]
+all = ["aiodns>=3.1", "playwright>=1.44"]
+
+[project.scripts]
+saas-enum = "saas_enum.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["saas_enum*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

@@ -1,0 +1,57 @@
+# Status / monitoring platforms.
+- id: statuspage
+  name: Statuspage
+  category: status_monitoring
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.statuspage.io"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Statuspage"
+        - "statuspage"
+      negative:
+        - "There is no status page"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: status_io
+  name: Status.io
+  category: status_monitoring
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.status.io"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Status.io"
+        - "status.io"
+      negative:
+        - "status page does not exist"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: splunk_cloud
+  name: Splunk Cloud
+  category: status_monitoring
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.splunkcloud.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Splunk"
+        - "splunk"
+      negative:
+        - "not found"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]

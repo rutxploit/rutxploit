@@ -1,0 +1,116 @@
+# BI / Analytics platforms. {tenant} = the org's tenant slug.
+- id: looker
+  name: Looker
+  category: bi_analytics
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.cloud.looker.com"
+    - "https://{tenant}.looker.com"          # legacy
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Looker"
+        - "looker-version"
+      negative:
+        - "domain is available"
+        - "Sorry, we couldn't find"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+  notes: "401/403 = tenant exists, auth required (valid recon, not a vuln)."
+
+- id: domo
+  name: Domo
+  category: bi_analytics
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.domo.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Domo"
+        - "domo.com"
+      negative:
+        - "instance not found"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: sisense
+  name: Sisense
+  category: bi_analytics
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.sisense.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Sisense"
+      negative:
+        - "site not found"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: mode
+  name: Mode Analytics
+  category: bi_analytics
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.modeanalytics.com"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Mode"
+        - "modeanalytics"
+      negative:
+        - "Workspace not found"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: grafana_cloud
+  name: Grafana Cloud
+  category: bi_analytics
+  tenancy: subdomain
+  patterns:
+    - "https://{tenant}.grafana.net"
+  detection:
+    method: both
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Grafana"
+        - "grafana"
+      negative:
+        - "Stack not found"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+
+- id: tableau_cloud
+  name: Tableau Cloud
+  category: bi_analytics
+  tenancy: path
+  patterns:
+    - "https://online.tableau.com/#/site/{tenant}"
+  detection:
+    method: http
+    valid_status: [200, 301, 302, 401, 403]
+    fingerprints:
+      positive:
+        - "Tableau"
+      negative:
+        - "site could not be found"
+  accessibility:
+    exposed_if_status: [200]
+    gated_if_status: [401, 403]
+  notes: "Tableau puts the site in the path; pod subdomain varies."
