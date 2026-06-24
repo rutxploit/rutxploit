@@ -7,7 +7,7 @@ name = "saas-enum"
 version = "0.1.0"
 description = "Read-only reconnaissance: map an organization's external SaaS tenant footprint."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "rutxploit" }]
 keywords = ["recon", "saas", "enumeration", "bug-bounty", "security", "osint"]
